@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Faculty Load Register — MBA CLAS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#16233d;
+    --navy-2:#1f3455;
+    --paper:#edefe8;
+    --paper-2:#e3e6dc;
+    --card:#ffffff;
+    --ink:#23261f;
+    --ink-soft:#5a5f52;
+    --line:#d6d9cd;
+    --brass:#9c7a3c;
+    --brass-soft:#c7a15f;
+    --ok:#3f7355;
+    --warn:#b5622c;
+    --shadow: 0 1px 2px rgba(20,25,15,0.06), 0 4px 14px rgba(20,25,15,0.05);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    -webkit-font-smoothing:antialiased;
+    line-height:1.45;
+  }
+  ::selection{background:var(--brass-soft); color:#1b1c17;}
+
+  a{color:inherit;}
+
+  /* ---------- Masthead ---------- */
+  .masthead{
+    background:
+      radial-gradient(1200px 500px at 85% -20%, rgba(156,122,60,0.18), transparent 60%),
+      linear-gradient(180deg, var(--navy) 0%, var(--navy-2) 100%);
+    color:#f2f1ea;
+    padding:34px 28px 30px;
+    position:relative;
+    overflow:hidden;
+  }
+  .masthead::after{
+    content:"";
+    position:absolute; left:0; right:0; bottom:0; height:4px;
+    background: repeating-linear-gradient(90deg, var(--brass) 0 18px, transparent 18px 26px);
+    opacity:0.55;
+  }
+  .masthead-inner{
+    max-width:1180px; margin:0 auto;
+    display:flex; justify-content:space-between; align-items:flex-end; gap:24px; flex-wrap:wrap;
+  }
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11.5px; letter-spacing:.16em; text-transform:uppercase;
+    color:var(--brass-soft); margin-bottom:10px; display:flex; align-items:center; gap:10px;
+  }
+  .eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--brass-soft);display:inline-block;}
+  h1.title{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    font-size:clamp(28px,4vw,42px);
+    margin:0 0 6px;
+    letter-spacing:-0.01em;
+  }
+  .subtitle{color:#c9cdc0; font-size:15px; max-width:560px;}
+  .stamp{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+    color:#e9e7db;
+    border:1px solid rgba(233,231,219,0.28);
+    border-radius:8px;
+    padding:12px 16px;
+    background:rgba(255,255,255,0.04);
+    min-width:230px;
+  }
+  .stamp div{padding:2px 0; display:flex; justify-content:space-between; gap:14px;}
+  .stamp span.k{color:#9aa08d;}
+
+  /* ---------- Layout ---------- */
+  .wrap{max-width:1180px;margin:0 auto;padding:0 28px;}
+
+  /* ---------- Summary strip ---------- */
+  .summary{
+    margin-top:-26px;
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:14px;
+  }
+  .sum-card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:16px 18px;
+    box-shadow:var(--shadow);
+  }
+  .sum-num{
+    font-family:'Fraunces',serif; font-weight:600;
+    font-size:30px; color:var(--navy); line-height:1;
+  }
+  .sum-label{
+    font-size:12px; color:var(--ink-soft); margin-top:6px;
+    text-transform:uppercase; letter-spacing:.06em;
+  }
+  .sum-bars{display:flex; gap:5px; margin-top:10px; align-items:flex-end; height:22px;}
+  .sum-bars .b{flex:1; background:var(--paper-2); border-radius:2px; position:relative;}
+  .sum-bars .b i{position:absolute;bottom:0;left:0;right:0;background:var(--brass);border-radius:2px;display:block;}
+
+  /* ---------- Controls ---------- */
+  .controls{
+    margin-top:26px;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:14px 16px;
+    display:flex; gap:12px; flex-wrap:wrap; align-items:center;
+    box-shadow:var(--shadow);
+  }
+  .search-box{
+    flex:1 1 260px; position:relative;
+  }
+  .search-box input{
+    width:100%; padding:10px 14px 10px 36px;
+    border:1px solid var(--line); border-radius:8px;
+    font-family:'Inter',sans-serif; font-size:14px;
+    background:var(--paper); color:var(--ink);
+  }
+  .search-box input:focus{outline:2px solid var(--brass-soft); outline-offset:1px;}
+  .search-box svg{position:absolute; left:11px; top:50%; transform:translateY(-50%); opacity:0.5;}
+  select{
+    padding:10px 12px; border:1px solid var(--line); border-radius:8px;
+    font-family:'Inter',sans-serif; font-size:13.5px; background:var(--paper); color:var(--ink);
+  }
+  select:focus, button:focus-visible{outline:2px solid var(--brass-soft); outline-offset:1px;}
+  .count-tag{
+    font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--ink-soft);
+    white-space:nowrap;
+  }
+
+  /* ---------- View toggle ---------- */
+  .view-toggle{
+    display:flex; border:1px solid var(--line); border-radius:8px; overflow:hidden; flex-shrink:0;
+  }
+  .view-btn{
+    font-family:'Inter',sans-serif; font-size:13px; font-weight:500; color:var(--ink-soft);
+    background:var(--paper); border:none; padding:10px 16px; cursor:pointer;
+  }
+  .view-btn + .view-btn{border-left:1px solid var(--line);}
+  .view-btn.active{background:var(--navy); color:#f2f1ea;}
+  .view-btn:focus-visible{outline:2px solid var(--brass-soft); outline-offset:-2px;}
+
+  /* ---------- Data table ---------- */
+  .table-scroll{
+    margin-top:20px; background:var(--card); border:1px solid var(--line); border-radius:12px;
+    box-shadow:var(--shadow); overflow:auto; max-height:70vh;
+  }
+  table.data-table{width:100%; border-collapse:collapse; font-size:13.5px; min-width:920px;}
+  table.data-table thead th{
+    position:sticky; top:0; z-index:2;
+    text-align:left; font-family:'IBM Plex Mono',monospace; font-weight:500; font-size:10.5px;
+    text-transform:uppercase; letter-spacing:.05em; color:var(--ink-soft);
+    background:var(--paper-2); padding:11px 12px; border-bottom:1px solid var(--line);
+    cursor:pointer; white-space:nowrap; user-select:none;
+  }
+  table.data-table thead th:hover{color:var(--navy);}
+  table.data-table thead th.sorted{color:var(--navy);}
+  table.data-table thead th .arrow{margin-left:4px; opacity:0.7; font-size:10px;}
+  table.data-table thead th.num, table.data-table td.num{text-align:right;}
+  table.data-table tbody td{
+    padding:9px 12px; border-bottom:1px solid var(--paper-2); vertical-align:top;
+  }
+  table.data-table tbody tr:hover{background:rgba(156,122,60,0.06);}
+  table.data-table tbody tr.new-faculty td{border-top:2px solid var(--line);}
+  table.data-table td.name-cell{font-family:'Fraunces',serif; font-weight:600; color:var(--ink); white-space:nowrap;}
+  table.data-table td.num-cell, table.data-table td.num{font-family:'IBM Plex Mono',monospace;}
+  table.data-table td.dim{color:var(--ink-soft);}
+
+  /* ---------- Legend ---------- */
+  .legend{display:flex; gap:16px; margin-top:14px; font-size:12.5px; color:var(--ink-soft); flex-wrap:wrap;}
+  .legend .sw{display:inline-flex; align-items:center; gap:6px;}
+  .legend .sw i{width:10px;height:10px;border-radius:3px;display:inline-block;}
+
+  /* ---------- Register list ---------- */
+  .register{margin-top:20px; display:flex; flex-direction:column; gap:10px; padding-bottom:50px;}
+  .fac-card{
+    background:var(--card); border:1px solid var(--line); border-radius:12px;
+    box-shadow:var(--shadow); overflow:hidden;
+  }
+  .fac-head{
+    display:flex; align-items:center; gap:16px; padding:14px 18px; cursor:pointer;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .fac-head:hover{background:rgba(156,122,60,0.05);}
+  .sno-badge{
+    font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:13px;
+    color:var(--navy); background:var(--paper-2); border:1px solid var(--line);
+    width:34px; height:34px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center; flex-shrink:0;
+  }
+  .fac-name-wrap{flex:1; min-width:0;}
+  .fac-name{font-family:'Fraunces',serif; font-weight:600; font-size:17px; color:var(--ink); display:flex; align-items:center; gap:10px; flex-wrap:wrap;}
+  .cat-badge{
+    font-family:'IBM Plex Mono',monospace; font-size:10.5px; text-transform:uppercase; letter-spacing:.05em;
+    padding:2.5px 8px; border-radius:20px; border:1px solid var(--line); color:var(--ink-soft); background:var(--paper);
+  }
+  .fac-resp{font-size:12.5px; color:var(--ink-soft); margin-top:3px;}
+  .fac-meter-wrap{width:190px; flex-shrink:0;}
+  .meter-top{display:flex; justify-content:space-between; font-family:'IBM Plex Mono',monospace; font-size:11.5px; color:var(--ink-soft); margin-bottom:4px;}
+  .meter-top b{color:var(--ink); font-size:14px;}
+  .meter{height:8px; background:var(--paper-2); border-radius:5px; position:relative; overflow:visible;}
+  .meter i.fill{position:absolute; top:0; left:0; bottom:0; border-radius:5px; background:var(--ok);}
+  .meter i.fill.low{background:var(--warn);}
+  .meter i.thresh{position:absolute; top:-3px; bottom:-3px; width:2px; background:var(--navy); opacity:0.55;}
+  .chev{width:20px; height:20px; flex-shrink:0; transition:transform .2s ease; color:var(--ink-soft);}
+  .fac-card.open .chev{transform:rotate(180deg);}
+
+  .fac-body{max-height:0; overflow:hidden; transition:max-height .28s ease;}
+  .fac-body-inner{padding:0 18px 18px; border-top:1px solid var(--line);}
+  .subj-table{width:100%; border-collapse:collapse; margin-top:12px; font-size:13.5px;}
+  .subj-table th{
+    text-align:left; font-family:'IBM Plex Mono',monospace; font-weight:500; font-size:10.5px;
+    text-transform:uppercase; letter-spacing:.05em; color:var(--ink-soft);
+    padding:6px 10px; border-bottom:1px solid var(--line);
+  }
+  .subj-table td{padding:8px 10px; border-bottom:1px solid var(--paper-2); vertical-align:top;}
+  .subj-table tr:last-child td{border-bottom:none;}
+  .code-chip{font-family:'IBM Plex Mono',monospace; font-size:12px; background:var(--paper); border:1px solid var(--line); border-radius:5px; padding:1px 6px;}
+  .num-cell{font-family:'IBM Plex Mono',monospace; text-align:right;}
+  .resp-tags{display:flex; gap:6px; flex-wrap:wrap; margin-top:12px;}
+  .resp-tag{
+    font-size:12px; background:var(--paper); border:1px solid var(--line); color:var(--ink-soft);
+    padding:4px 10px; border-radius:20px;
+  }
+
+  .empty-state{
+    text-align:center; padding:60px 20px; color:var(--ink-soft);
+    font-family:'Fraunces',serif; font-size:18px;
+  }
+
+  /* ---------- Guidelines ---------- */
+  .guidelines{
+    margin-top:10px; background:var(--card); border:1px solid var(--line); border-radius:12px;
+    padding:22px 24px; box-shadow:var(--shadow); margin-bottom:40px;
+  }
+  .guidelines h2{
+    font-family:'Fraunces',serif; font-size:19px; margin:0 0 12px; color:var(--navy);
+    display:flex; align-items:center; gap:10px;
+  }
+  .guidelines h2::before{content:""; width:16px; height:3px; background:var(--brass); display:inline-block; border-radius:2px;}
+  .guidelines ol{margin:0; padding-left:20px; display:flex; flex-direction:column; gap:9px;}
+  .guidelines li{font-size:13.5px; color:var(--ink-soft); line-height:1.5;}
+  .guidelines li::marker{font-family:'IBM Plex Mono',monospace; color:var(--brass); font-weight:600;}
+  .sign-row{
+    display:flex; justify-content:space-between; margin-top:22px; padding-top:18px;
+    border-top:1px dashed var(--line); flex-wrap:wrap; gap:16px;
+  }
+  .sign-box{font-family:'IBM Plex Mono',monospace; font-size:12.5px; color:var(--ink-soft);}
+  .sign-line{width:180px; border-bottom:1px solid var(--ink-soft); margin-bottom:6px; height:26px;}
+
+  footer.credit{text-align:center; font-size:12px; color:var(--ink-soft); padding-bottom:30px;}
+
+  @media (max-width:720px){
+    .summary{grid-template-columns:repeat(2,1fr);}
+    .fac-head{flex-wrap:wrap;}
+    .fac-meter-wrap{order:3; width:100%;}
+    .stamp{min-width:0; width:100%;}
+    .masthead-inner{align-items:flex-start;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<div class="masthead">
+  <div class="masthead-inner">
+    <div>
+      <div class="eyebrow"><span class="dot"></span> <span id="m-vertical">SAGE EDUCATION VERTICAL</span></div>
+      <h1 class="title" id="m-institute">Institute of Management Studies</h1>
+      <div class="subtitle" id="m-department">Department of MBA CLAS — Weekly Teaching Load Register</div>
+    </div>
+    <div class="stamp">
+      <div><span class="k">Form No.</span><span id="m-form">—</span></div>
+      <div><span class="k">Ref. No.</span><span id="m-ref">—</span></div>
+      <div><span class="k">Academic Year</span><span>2026</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="summary" id="summary"></div>
+
+  <div class="controls">
+    <div class="search-box">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+      <input id="search" type="text" placeholder="Search faculty, subject, or code…">
+    </div>
+    <select id="filter-category"><option value="">All categories</option></select>
+    <select id="filter-program"><option value="">All programs</option></select>
+    <select id="sort-by">
+      <option value="sno">Sort: S. No.</option>
+      <option value="name">Sort: Name</option>
+      <option value="load-desc">Sort: Load (high→low)</option>
+      <option value="load-asc">Sort: Load (low→high)</option>
+    </select>
+    <div class="view-toggle" role="tablist" aria-label="View mode">
+      <button id="view-table" class="view-btn active" role="tab" aria-selected="true">Table</button>
+      <button id="view-cards" class="view-btn" role="tab" aria-selected="false">Cards</button>
+    </div>
+    <span class="count-tag" id="count-tag"></span>
+  </div>
+
+  <div class="legend">
+    <span class="sw"><i style="background:var(--ok)"></i> meets guideline minimum</span>
+    <span class="sw"><i style="background:var(--warn)"></i> below guideline minimum</span>
+    <span class="sw"><i style="background:var(--navy)"></i> guideline threshold mark</span>
+  </div>
+
+  <div class="table-scroll" id="table-view">
+    <table class="data-table" id="data-table">
+      <thead>
+        <tr>
+          <th data-key="sno">S.No</th>
+          <th data-key="name">Faculty</th>
+          <th data-key="category">Category</th>
+          <th data-key="code">Sub. Code</th>
+          <th data-key="subject">Subject</th>
+          <th data-key="program">Program</th>
+          <th data-key="section">Sec</th>
+          <th data-key="sem">Sem</th>
+          <th data-key="T" class="num">Theory</th>
+          <th data-key="total" class="num">Total Load</th>
+          <th data-key="resp">Responsibilities</th>
+        </tr>
+      </thead>
+      <tbody id="table-body"></tbody>
+    </table>
+  </div>
+
+  <div class="register" id="register"></div>
+
+  <div class="guidelines">
+    <h2>Load allocation guidelines</h2>
+    <ol id="guidelines-list"></ol>
+    <div class="sign-row">
+      <div class="sign-box"><div class="sign-line"></div>Verified by HOD</div>
+      <div class="sign-box"><div class="sign-line"></div>Approved by Head of Institute / Mentor</div>
+    </div>
+  </div>
+</div>
+
+<footer class="credit">Faculty Load Register — generated from the department's weekly load distribution sheet.</footer>
+
+<script id="app-data" type="application/json">{"meta":{"vertical":"SAGE EDUCATION VERTICAL","institute":"Institute Name: Institute of Management studies","department":"Department Name: MBA CLAS","formno":"Form No.: SGI/ACAD/FORM/006a","refno":null},"guidelines":["1. No Asstt. Prof. to have less than 20 lectures load/week.","2. No Assoc. Prof. to have less than 16  lectures load/week. This relaxation is subject to other works to credit including PhD supervision and shall be properly justified. If not justified then load allocation shall be same as that of Asstt. Prof.","3. No Prof. to have less than 10  lectures load/week. This relaxation is subject to other works to credit including PhD supervision and shall be properly justified. If not justified then load allocation shall be same as that of Assoc./Asstt. Prof.","4. No  HOD/HOI, Dean, Mentor to have less than 4  lectures load/week. Further (s)he shall have minimum 1 theory subjects in the load schedule. This relaxation is subject to other works to credit including PhD supervision and shall be properly justified. If not justified then load allocation shall be same as that of Assoc. Prof.","5. Enlist the name of all faculty of your deptt./Instt.","6. NTCC shall normally be included in other responsbility.","7. If NTCC has to be included in load give suitable justification. For NTCC/B Maximum Load schedule shall be 1 Lecture per week irrespective of credits associated.","8. All HOD/HOI, Dean, Mentor shall have at least one theory subject in UG.","9. PG load shall be considered only where at least 40 working days in respect of classes conducted are ensured. Ph.D. course work load to be considered under PG Load.","10. Provide information for only those subjects which are to be handled by your institute."],"faculty":[{"sno":1,"name":"Dr. Ritu Shrivastava","category":"Prof & Head","totalload":8,"resp":["Dean and HOD","SAC & Event task group","Discipline"],"subjects":[{"code":"CS-405","subject":"OPERATING SYSTEM","program":"B.tech/CSE","section":"A","level":"UG","sem":"4th","T":8,"P":null,"total":8},{"code":"CS-405","subject":"OPERATING SYSTEM","program":"B.tech/CSE","section":"B","level":"UG","sem":"4th","T":8,"P":null,"total":8}]},{"sno":2,"name":"Mr. Arun Kumar Jhapate","category":"Asst Prof","totalload":23,"resp":["CO-HOD","COUNSELING","DISCIPLINE"],"subjects":[{"code":"CS-601","subject":"MACHINE LEARNING","program":"B.tech/CSE","section":"A","level":"UG","sem":"6th","T":4,"P":4,"total":23},{"code":"CS-603","subject":"COMPILER DESIGN","program":"B.tech/CSE","section":"D","level":"UG","sem":"6th","T":4,"P":null,"total":23},{"code":"CS-603","subject":"COMPILER DESIGN","program":"B.tech/CSE","section":"E","level":"UG","sem":"6th","T":4,"P":null,"total":23},{"code":"CB-608","subject":"MINOR PROJECT-II","program":"B.tech/CSBS","section":"CSBS","level":"UG","sem":"6TH","T":2,"P":4,"total":23}]},{"sno":3,"name":"Dr. Mohit S Tomar","category":"Asst Prof","totalload":21,"resp":["CO-HOD","T&P, COUNSELLING","ERP"],"subjects":[{"code":"CB-602","subject":"INFORMATION SECURITY","program":"B.tech/CSBS","section":"CSBS","level":"UG","sem":"6th","T":4,"P":4,"total":21},{"code":"CS-402","subject":"ADA","program":"B.tech/CSE","section":"A","level":"UG","sem":"4th","T":4,"P":4,"total":21},{"code":"CS-608","subject":"MINOR PROJECT ","program":"B.tech/CSE","section":"D","level":"UG","sem":"6th","T":2,"P":4,"total":21}]},{"sno":4,"name":"Mrs. Rupali Chaure","category":"Asst Prof","totalload":22,"resp":["TG","M.TECH COORDINATOR","SAC"],"subjects":[{"code":"CS-402","subject":"ADA","program":"B.tech/CSE","section":"B","level":"UG","sem":"4th","T":4,"P":4,"total":22},{"code":"CS-601","subject":"MACHINE LEARNING","program":"B.tech/CSE","section":"B","level":"UG","sem":"6th","T":4,"P":4,"total":22},{"code":"CS-608","subject":"MINOR PROJECT ","program":"B.tech/CSE","section":"c","level":"UG","sem":"6th","T":null,"P":4,"total":22}]},{"sno":5,"name":"Mrs. Ruchi Thakur Dronawat","category":"Asst Prof","totalload":22,"resp":["TG","DOCUMENTATION","SAC"],"subjects":[{"code":"CS-601","subject":"MACHINE LEARNING","program":"B.tech/CSE","section":"C","level":"UG","sem":"6th","T":4,"P":4,"total":22},{"code":"CS-405","subject":"OPERATING SYSTEM","program":"B.tech/CSE","section":"D","level":"UG","sem":"4th","T":4,"P":4,"total":22},{"code":"CS-608","subject":"MINOR PROJECT ","program":"B.tech/CSE","section":"F","level":"UG","sem":"6th","T":null,"P":4,"total":22}]},{"sno":6,"name":"Mr. Chetan Gupta","category":"Asst Prof","totalload":22,"resp":["TG","R&D","CONSULTANCY"],"subjects":[{"code":"CS-602","subject":"COMPUTER NETWORK","program":"B.tech/CSE","section":"A","level":"UG","sem":"6th","T":4,"P":4,"total":22},{"code":"CS-602","subject":"COMPUTER NETWORK","program":"B.tech/CSE","section":"B","level":"UG","sem":"6th","T":4,"P":4,"total":22},{"code":"CS-608","subject":"MINOR PROJECT ","program":"B.tech/CSE","section":"B","level":"UG","sem":"6th","T":2,"P":4,"total":22}]},{"sno":7,"name":"Dr. Vijay Bhandari","category":"Assoc. Prof","totalload":26,"resp":["TG","R&D"],"subjects":[{"code":"CS-403","subject":"SOFTWARE ENGINEERING","program":"B.tech/CSE","section":"C","level":"UG","sem":"4th","T":5,"P":4,"total":26},{"code":"CS-403","subject":"SOFTWARE ENGINEERING","program":"B.tech/CSE","section":"E","level":"UG","sem":"4th","T":5,"P":4,"total":26},{"code":"CS-801","subject":"IOT ","program":"B.tech/CSE","section":"ALL","level":"UG","sem":"8th","T":4,"P":null,"total":26},{"code":"CB-404","subject":"II-IPME","program":"B.tech/CSBS","section":"CSBS","level":"UG","sem":"4th","T":3,"P":null,"total":26}]},{"sno":8,"name":"Ms. Monika Kherajni","category":"Asst Prof","totalload":22,"resp":["TG","ALUMNI","EVENT"],"subjects":[{"code":"CS-601","subject":"MACHINE LEARNING","program":"B.tech/CSE","section":"D","level":"UG","sem":"6TH","T":4,"P":4,"total":22},{"code":"CS-405","subject":"OPERATING SYSTEM","program":"B.tech/CSE","section":"E","level":"UG","sem":"4TH","T":4,"P":4,"total":22},{"code":"CS-605","subject":"DATA ANALYTICS ","program":"B.tech/CSE","section":"A","level":"UG","sem":"6TH","T":3,"P":4,"total":22}]},{"sno":9,"name":"DR. PRAVEEN KAITHAL","category":"Asst Prof","totalload":22,"resp":["TG","IIC","IDEATION"],"subjects":[{"code":"CS-601","subject":"MACHINE LEARNING","program":"B.tech/CSE","section":"E","level":"UG","sem":"6TH","T":4,"P":4,"total":22},{"code":"CS-402","subject":"ADA","program":"B.tech/CSE","section":"C","level":"UG","sem":"4TH","T":4,"P":4,"total":22},{"code":"CS-805","subject":"MAJOR PROJECT","program":"B.tech/CSE","section":"A,B,C","level":"UG","sem":"8TH","T":4,"P":4,"total":22}]},{"sno":10,"name":"DR. ANKITA AWASTHI","category":"Asst Prof","totalload":22,"resp":["TG"],"subjects":[{"code":"CS-405","subject":"OPERATING SYSTEM","program":"B. TECH./CSE","section":"C","level":"UG","sem":"4TH","T":4,"P":4,"total":22},{"code":"CS-403","subject":"SOFTWARE ENGINEERING","program":"B. TECH./CSE","section":"F","level":"UG","sem":"4TH","T":5,"P":4,"total":22},{"code":"CS-605","subject":"DATA ANALYTICS ","program":"B. TECH./CSE","section":"B","level":"UG","sem":"6TH","T":3,"P":4,"total":22}]},{"sno":11,"name":"MR. AMIT RATHORE","category":"Asst Prof","totalload":22,"resp":["TG","CONSULTANCY","WEBSITE"],"subjects":[{"code":"CB-401","subject":"OPERATING SYSTEM","program":"B. TECH/CSBS.","section":"CSBS","level":"UG","sem":"4TH","T":4,"P":4,"total":22},{"code":"CB-601","subject":"COMPUTER NETWORK","program":"B. TECH/CSBS.","section":"CSBS","level":"UG","sem":"6TH","T":4,"P":4,"total":22},{"code":"CS-605","subject":"DATA ANALYTICS","program":"B. TECH./CSE","section":"C","level":"UG","sem":"6TH","T":3,"P":4,"total":22}]},{"sno":12,"name":"DR. ASHISH CHOUREY","category":"Asst Prof","totalload":22,"resp":["TG","WEBSITE","SAC"],"subjects":[{"code":"CS-602","subject":"COMPUTER NETWORK","program":"B. TECH./CSE","section":"C","level":"UG","sem":"6TH","T":4,"P":4,"total":22},{"code":"CS-602","subject":"COMPUTER NETWORK","program":"B. TECH./CSE","section":"D","level":"UG","sem":"6TH","T":4,"P":4,"total":22},{"code":"CS-805","subject":"MAJOR PROJECT","program":"B. TECH./CSE","section":"A,B,C","level":"UG","sem":"8TH","T":4,"P":4,"total":22}]},{"sno":13,"name":"DR. NAVNEET KAUR","category":"Prof.","totalload":26,"resp":["TG","R&D","ACADEMICS COORDINATOR"],"subjects":[{"code":"CS-602","subject":"COMPUTER NETWORK","program":"B. TECH./CSE","section":"E","level":"UG","sem":"6TH","T":4,"P":4,"total":26},{"code":"CS-602","subject":"COMPUTER NETWORK","program":"B. TECH./CSE","section":"F","level":"UG","sem":"6TH","T":4,"P":4,"total":26},{"code":"CB-802","subject":"INDUSTRIAL PSYCHLOGY","program":"B. TECH./CSBS","section":"CSBS","level":"UG","sem":"8TH","T":4,"P":null,"total":26},{"code":"CS-608","subject":"MINOR PROJECT","program":"B. TECH./CSE","section":"E","level":"UG","sem":"6TH","T":2,"P":4,"total":26}]},{"sno":14,"name":"MRS. RESHMA JAIN (Half Day)","category":"Asst Prof","totalload":15,"resp":["TG","HOUSE KEEPING"],"subjects":[{"code":"CS-604","subject":"PROJECT MANAGEMENT","program":"B. TECH./CSE","section":"A","level":"UG","sem":"6TH","T":4,"P":null,"total":15},{"code":"CS-604","subject":"PROJECT MANAGEMENT","program":"B. TECH./CSE","section":"B","level":"UG","sem":"6TH","T":4,"P":null,"total":15},{"code":"CS-604","subject":"PROJECT MANAGEMENT","program":"B. TECH./CSE","section":"C","level":"UG","sem":"6TH","T":4,"P":null,"total":15}]},{"sno":15,"name":"Ms. Preeti Dixit","category":"Asst Prof","totalload":null,"resp":[],"subjects":[]},{"sno":16,"name":"MR. SHUBHAM GANGRADE","category":"Asst Prof","totalload":22,"resp":["TG","INFRASTRUCTURE","DISCIPLINE"],"subjects":[{"code":"BT-205","subject":"BCE","program":"B.TECH/CSE","section":"E","level":"UG","sem":"2ND","T":4,"P":4,"total":22},{"code":"BT-205","subject":"BCE","program":"B.TECH/CSE","section":"F","level":"UG","sem":"2ND","T":4,"P":4,"total":22},{"code":"CS-606","subject":"SKILL DEVELOPMENT","program":"B.TECH/CSE","section":"A","level":"UG","sem":"6TH","T":3,"P":4,"total":22}]},{"sno":17,"name":"MR. ASHUTOSH PANDEY","category":"Asst Prof","totalload":22,"resp":["TG","EXAM","DISCIPLINE"],"subjects":[{"code":"CS-604","subject":"PROJECT MANAGEMENT","program":"B. TECH./ME","section":"D","level":"UG","sem":"6TH","T":4,"P":null,"total":22},{"code":"CS-604","subject":"PROJECT MANAGEMENT","program":"B.TECH/CSE","section":"E","level":"UG","sem":"6TH","T":4,"P":null,"total":22},{"code":"EX-406","subject":"JAVA","program":"B.TECH/EX","section":"A","level":"UG","sem":"4TH","T":2,"P":4,"total":22},{"code":"ME-606","subject":"RDBMS","program":"B.TECH/ME","section":"A","level":"UG","sem":"6TH","T":2,"P":4,"total":22},{"code":"CS-606","subject":"SKILL DEVELOPMENT","program":"B.TECH/CSE","section":"A","level":"UG","sem":"6TH","T":3,"P":4,"total":22}]},{"sno":18,"name":"MS SHREYA DESHMUKH","category":"Asst Prof","totalload":26,"resp":["TG"],"subjects":[{"code":"BT-205","subject":"BCE","program":"B.TECH/CSE","section":"D","level":"UG","sem":"2ND","T":4,"P":4,"total":26},{"code":"CS-403","subject":"SOFTWARE ENGINEERING","program":"B.TECH/CSE","section":"D","level":"UG","sem":"4TH","T":5,"P":4,"total":26},{"code":"CS-405","subject":"OPERATING SYSTEM","program":"B.TECH/CSE","section":"A","level":"UG","sem":"4TH","T":4,"P":4,"total":26},{"code":"CS-403","subject":"SOFTWARE ENGINEERING","program":"B.TECH/CSE","section":"D","level":"UG","sem":"4TH","T":2,"P":4,"total":26}]},{"sno":19,"name":"MS. PRACHI SHARMA","category":"Asst Prof","totalload":25,"resp":["TG","ALUMNI","SAC"],"subjects":[{"code":"CS-601","subject":"MACHINE LEARNING","program":"B.TECH/CSE","section":"F","level":"UG","sem":"6TH","T":4,"P":4,"total":25},{"code":"CB-606","subject":"DATA MINING & ANALYTICS","program":"B. TECH/CSBS","section":"CSBS","level":"UG","sem":"6TH","T":4,"P":4,"total":25},{"code":"CS-605","subject":"DATA ANALYTICS","program":"B.TECH/CSE","section":"D","level":"UG","sem":"6TH","T":3,"P":4,"total":25},{"code":"CS-803","subject":"IPCV","program":"B.TECH/CSE","section":"ALL","level":"UG","sem":"8TH","T":3,"P":null,"total":25}]},{"sno":20,"name":"DR. POOJA LALWANI","category":"Asst Prof","totalload":22,"resp":["TG","EVENT","SAC"],"subjects":[{"code":"CS-604","subject":"PROJECT MANAGEMENT","program":"B. TECH/CSE","section":"F","level":"UG","sem":"6TH","T":4,"P":null,"total":22},{"code":"CS-402","subject":"ADA","program":"B. TECH/CSE","section":"D","level":"UG","sem":"4TH","T":4,"P":4,"total":22},{"code":"CS-605","subject":"DATA ANALYTICS","program":"B. TECH/CSE","section":"E","level":"UG","sem":"6TH","T":3,"P":4,"total":22},{"code":"CS-605","subject":"DATA ANALYTICS","program":"B. TECH/CSE","section":"F","level":"UG","sem":"6TH","T":3,"P":4,"total":22}]},{"sno":21,"name":"DR. TASNEEM JAHAN","category":"Asst Prof","totalload":25,"resp":["TG","EDC, IDEATION","BRANDING"],"subjects":[{"code":"CB-603","subject":"ARTIFICIAL INTELLIGENCE","program":"B. TECH/CSBS","section":"CSBS","level":"UG","sem":"6TH","T":4,"P":4,"total":25},{"code":"CB-405","subject":"DESIGN THINKING","program":"B. TECH/CSBS","section":"CSBS","level":"UG","sem":"4TH","T":4,"P":4,"total":25},{"code":"CS-405","subject":"OPERATING SYSTEM","program":"B. TECH/CSE","section":"F","level":"UG","sem":"4TH","T":4,"P":4,"total":25},{"code":"CB-803","subject":"IPPR","program":"B.TECH/CSBS","section":"CSBS","level":"UG","sem":"8TH","T":5,"P":null,"total":null}]},{"sno":22,"name":"MR. AMIT SENGER","category":"Asst Prof","totalload":22,"resp":["TG","SAC","CODING"],"subjects":[{"code":"CS-402","subject":"ADA","program":"B. TECH/CSE","section":"E","level":"UG","sem":"4TH","T":4,"P":4,"total":22},{"code":"CB-403","subject":"SOFTWARE ENGINEERING","program":"B. TECH/CSBS","section":"CSBS","level":"UG","sem":"4TH","T":4,"P":4,"total":22},{"code":"CS-606","subject":"SKILL DEVELOPMENT","program":"B. TECH/CSE","section":"B","level":"UG","sem":"6TH","T":3,"P":4,"total":22}]},{"sno":23,"name":"MR. BRIJ MOHAN SHARMA","category":"Asst Prof","totalload":26,"resp":["TG","T&P","LIBRARY"],"subjects":[{"code":"CS-402","subject":"ADA","program":"B. TECH/CSE","section":"F","level":"UG","sem":"4TH","T":4,"P":4,"total":26},{"code":"CS-403","subject":"SOFTWARE ENGINEERING","program":"B. TECH/CSE","section":"B","level":"UG","sem":"4TH","T":5,"P":4,"total":26},{"code":"CS-802","subject":"CLOUD COMPUTING","program":"B. TECH/CSE","section":"ALL","level":"UG","sem":"8TH","T":4,"P":null,"total":26},{"code":"CS-606","subject":"SKILL DEVELOPMENT","program":"B. TECH/CSE","section":"C","level":"UG","sem":"6TH","T":3,"P":4,"total":26}]},{"sno":24,"name":"MRS. PRIYANKA SONI","category":"Asst Prof","totalload":22,"resp":["TG","BRANDING","SAC"],"subjects":[{"code":"BT-205","subject":"BCE","program":"B. TECH/CSE","section":"C","level":"UG","sem":"2ND","T":4,"P":4,"total":22},{"code":"CS-403","subject":"SOFTWARE ENGINEERING","program":"B. TECH/CSE","section":"A","level":"UG","sem":"4TH","T":5,"P":4,"total":22},{"code":"CS-606","subject":"SKILL DEVELOPMENT","program":"B. TECH/CSE","section":"D","level":"UG","sem":"6TH","T":3,"P":4,"total":22}]},{"sno":25,"name":"DR. VANDANA DUBEY","category":"Assoc. Prof","totalload":22,"resp":["TG","R&D","IIC"],"subjects":[{"code":"CS-404","subject":"COA","program":"B. TECH/CSE","section":"A","level":"UG","sem":"4TH","T":4,"P":4,"total":22},{"code":"CB-402","subject":"DAA","program":"B. TECH/CSBS","section":"CSBS","level":"UG","sem":"4TH","T":5,"P":4,"total":22},{"code":"CS-608","subject":"MINOR PROJECT","program":"B. TECH/CSE","section":"A","level":"UG","sem":"6TH","T":2,"P":4,"total":22}]},{"sno":26,"name":"MRS. PRATIBHA PATIL","category":"Asst Prof","totalload":22,"resp":["TG"],"subjects":[{"code":"BT-205","subject":"BCE","program":"B. TECH/CSE","section":"A","level":"UG","sem":"2ND","T":4,"P":4,"total":22},{"code":"BT-206","subject":"BCE","program":"B. TECH/CSE","section":"B","level":"UG","sem":"3RD","T":4,"P":4,"total":22},{"code":"CS-606","subject":"SKILL DEVELOPMENT","program":"B. TECH/CSE","section":"E","level":"UG","sem":"6TH","T":3,"P":4,"total":22}]},{"sno":27,"name":"NF 1","category":null,"totalload":26,"resp":[],"subjects":[{"code":"CB-406","subject":"OPERATIONAL RESEARCH","program":"B. TECH/CSE","section":"CSBS","level":"UG","sem":"6TH","T":4,"P":4,"total":26},{"code":"CB-203","subject":"DSA","program":null,"section":"CSBS","level":"UG","sem":"2ND","T":4,"P":4,"total":26},{"code":"CS-405","subject":"OPERATING SYSTEM","program":"B. TECH/CSE","section":"F","level":"UG","sem":"4TH","T":4,"P":4,"total":26},{"code":"CS-406","subject":"PROGRAMMING PRACTICES","program":"B. TECH/CSE","section":"A","level":"UG","sem":"4TH","T":2,"P":4,"total":26},{"code":"CS-603","subject":"COMPILER DESIGN","program":"B. TECH/CSE","section":"A","level":"UG","sem":"6TH","T":4,"P":null,"total":24},{"code":"CS-603","subject":"COMPILER DESIGN","program":"B. TECH/CSE","section":"B","level":"UG","sem":"6TH","T":4,"P":null,"total":24},{"code":"CS-603","subject":"COMPILER DESIGN","program":"B. TECH/CSE","section":"E","level":"UG","sem":"6TH","T":4,"P":null,"total":24},{"code":"CS-603","subject":"COMPILER DESIGN","program":"B. TECH/CSE","section":"F","level":"UG","sem":"6TH","T":4,"P":null,"total":24},{"code":"CS-406","subject":"PROGRAMMING PRACTICES","program":"B. TECH/CSE","section":"B","level":"UG","sem":"4TH","T":2,"P":4,"total":24}]},{"sno":28,"name":"NF 3","category":null,"totalload":24,"resp":[],"subjects":[{"code":"CS-406","subject":"PROGRAMMING PRACTICES","program":"B. TECH/CSE","section":"C","level":"UG","sem":"4TH","T":2,"P":4,"total":24},{"code":"CS-406","subject":"PROGRAMMING PRACTICES","program":"B. TECH/CSE","section":"D","level":"UG","sem":"4TH","T":2,"P":4,"total":24},{"code":"CS-406","subject":"PROGRAMMING PRACTICES","program":"B. TECH/CSE","section":"E","level":"UG","sem":"4TH","T":2,"P":4,"total":24},{"code":"CS-406","subject":"PROGRAMMING PRACTICES","program":"B. TECH/CSE","section":"F","level":"UG","sem":"4TH","T":2,"P":4,"total":24},{"code":"CB-406","subject":"OPERATION RESEARCH","program":"B. TECH/CSBS","section":"CSBS","level":"UG","sem":"4TH","T":4,"P":4,"total":24}]},{"sno":29,"name":"NF 4","category":null,"totalload":22,"resp":[],"subjects":[{"code":"CS-404","subject":"COA","program":"B. TECH/CSE","section":"A","level":"UG","sem":"4TH","T":4,"P":4,"total":22},{"code":"CS-404","subject":"COA","program":"B. TECH/CSE","section":"A","level":"UG","sem":"4TH","T":4,"P":4,"total":22},{"code":"CS-404","subject":"COA","program":"B. TECH/CSE","section":"A","level":"UG","sem":"4TH","T":4,"P":4,"total":22}]},{"sno":30,"name":"NF 5","category":null,"totalload":23,"resp":[],"subjects":[{"code":"CS-404","subject":"COA","program":"B. TECH/CSE","section":"A","level":"UG","sem":"4TH","T":4,"P":4,"total":23},{"code":"CS-404","subject":"COA","program":"B. TECH/CSE","section":"A","level":"UG","sem":"4TH","T":4,"P":4,"total":23},{"code":"CS-404","subject":"COA","program":"B. TECH/CSE","section":"A","level":"UG","sem":"4TH","T":4,"P":null,"total":23}]}]}</script>
+<script>
+(function(){
+  const DATA = JSON.parse(document.getElementById('app-data').textContent);
+  const meta = DATA.meta, guidelines = DATA.guidelines, faculty = DATA.faculty;
+
+  // ---- Minimum load thresholds derived from the guidelines on the sheet ----
+  const MIN_LOAD = {
+    'Asst Prof': 20,
+    'Assoc. Prof': 16,
+    'Prof.': 10,
+    'Prof & Head': 4
+  };
+
+  // ---- Populate masthead ----
+  const clean = s => (s||'').replace(/^[^:]+:\s*/, '');
+  document.getElementById('m-vertical').textContent = meta.vertical || 'FACULTY LOAD REGISTER';
+  document.getElementById('m-institute').textContent = clean(meta.institute) || 'Institute';
+  document.getElementById('m-department').textContent = (clean(meta.department) || 'Department') + ' — Weekly Teaching Load Register';
+  document.getElementById('m-form').textContent = clean(meta.formno) || '—';
+  document.getElementById('m-ref').textContent = clean(meta.refno) || '—';
+
+  // ---- Guidelines list ----
+  const gl = document.getElementById('guidelines-list');
+  guidelines.forEach(g=>{
+    const li = document.createElement('li');
+    li.textContent = g.replace(/^\d+\.\s*/, '');
+    gl.appendChild(li);
+  });
+
+  // ---- Summary stats ----
+  const totalFaculty = faculty.length;
+  const totalSubjectSections = faculty.reduce((a,f)=>a+f.subjects.length,0);
+  const totalLoad = faculty.reduce((a,f)=>a+(f.totalload||0),0);
+  const avgLoad = totalFaculty ? (totalLoad/totalFaculty) : 0;
+
+  const catCounts = {};
+  faculty.forEach(f=>{
+    const c = f.category || 'Unspecified';
+    catCounts[c] = (catCounts[c]||0)+1;
+  });
+  const maxCatCount = Math.max(...Object.values(catCounts));
+
+  const summaryEl = document.getElementById('summary');
+  summaryEl.innerHTML = `
+    <div class="sum-card">
+      <div class="sum-num">${totalFaculty}</div>
+      <div class="sum-label">Faculty on register</div>
+    </div>
+    <div class="sum-card">
+      <div class="sum-num">${totalSubjectSections}</div>
+      <div class="sum-label">Subject / section allotments</div>
+    </div>
+    <div class="sum-card">
+      <div class="sum-num">${totalLoad}</div>
+      <div class="sum-label">Total weekly load (hrs)</div>
+    </div>
+    <div class="sum-card">
+      <div class="sum-num">${avgLoad.toFixed(1)}</div>
+      <div class="sum-label">Average load per faculty</div>
+      <div class="sum-bars">
+        ${Object.entries(catCounts).map(([c,n])=>`<div class="b" title="${c}: ${n}"><i style="height:${(n/maxCatCount*100).toFixed(0)}%"></i></div>`).join('')}
+      </div>
+    </div>
+  `;
+
+  // ---- Filter dropdowns ----
+  const catSel = document.getElementById('filter-category');
+  const progSel = document.getElementById('filter-program');
+  const cats = [...new Set(faculty.map(f=>f.category).filter(Boolean))].sort();
+  cats.forEach(c=>{
+    const o = document.createElement('option'); o.value=c; o.textContent=c; catSel.appendChild(o);
+  });
+  const progs = [...new Set(faculty.flatMap(f=>f.subjects.map(s=>s.program)).filter(Boolean))].sort();
+  progs.forEach(p=>{
+    const o = document.createElement('option'); o.value=p; o.textContent=p; progSel.appendChild(o);
+  });
+
+  // ---- Render register ----
+  const registerEl = document.getElementById('register');
+  const tableViewEl = document.getElementById('table-view');
+  const tableBody = document.getElementById('table-body');
+  const dataTable = document.getElementById('data-table');
+  const countTag = document.getElementById('count-tag');
+  const searchInput = document.getElementById('search');
+  const sortSel = document.getElementById('sort-by');
+  const viewTableBtn = document.getElementById('view-table');
+  const viewCardsBtn = document.getElementById('view-cards');
+
+  let currentView = 'table';
+  let colSort = { key: 'sno', dir: 1 };
+
+  function setView(v){
+    currentView = v;
+    tableViewEl.style.display = v==='table' ? '' : 'none';
+    registerEl.style.display = v==='cards' ? '' : 'none';
+    viewTableBtn.classList.toggle('active', v==='table');
+    viewCardsBtn.classList.toggle('active', v==='cards');
+    viewTableBtn.setAttribute('aria-selected', v==='table');
+    viewCardsBtn.setAttribute('aria-selected', v==='cards');
+    render();
+  }
+  viewTableBtn.addEventListener('click', ()=>setView('table'));
+  viewCardsBtn.addEventListener('click', ()=>setView('cards'));
+
+  // ---- Flatten faculty+subjects into one row per subject/section for the table ----
+  function flatten(list){
+    const out = [];
+    list.forEach(({f,i})=>{
+      const respStr = (f.resp||[]).join(', ');
+      if(f.subjects.length===0){
+        out.push({
+          idx:i, sno:f.sno, name:f.name, category:f.category||'',
+          code:'', subject:'', program:'', section:'', level:'', sem:'',
+          T:'', total:f.totalload, resp:respStr, first:true
+        });
+      } else {
+        f.subjects.forEach((s,si)=>{
+          out.push({
+            idx:i, sno:f.sno, name:f.name, category:f.category||'',
+            code:s.code||'', subject:s.subject||'', program:s.program||'',
+            section:s.section||'', level:s.level||'', sem:s.sem||'',
+            T:s.T ?? '', total: si===0 ? f.totalload : '', resp: si===0 ? respStr : '',
+            first: si===0
+          });
+        });
+      }
+    });
+    return out;
+  }
+
+  function renderTable(list){
+    let rows = flatten(list);
+    const key = colSort.key, dir = colSort.dir;
+    rows.sort((a,b)=>{
+      let av=a[key], bv=b[key];
+      if(key==='total'||key==='T'||key==='sno'){ av = av===''?-Infinity:+av; bv = bv===''?-Infinity:+bv; }
+      else { av=(av||'').toString().toLowerCase(); bv=(bv||'').toString().toLowerCase(); }
+      if(av<bv) return -1*dir;
+      if(av>bv) return 1*dir;
+      return 0;
+    });
+
+    dataTable.querySelectorAll('th').forEach(th=>{
+      th.classList.toggle('sorted', th.dataset.key===key);
+      th.querySelector('.arrow')?.remove();
+      if(th.dataset.key===key){
+        const arrow = document.createElement('span');
+        arrow.className='arrow';
+        arrow.textContent = dir===1 ? '▲' : '▼';
+        th.appendChild(arrow);
+      }
+    });
+
+    if(rows.length===0){
+      tableBody.innerHTML = `<tr><td colspan="11" style="text-align:center;padding:40px;color:var(--ink-soft);">No rows match this search.</td></tr>`;
+      return;
+    }
+
+    let lastIdx = null;
+    tableBody.innerHTML = rows.map(r=>{
+      const newFac = r.idx!==lastIdx;
+      lastIdx = r.idx;
+      return `<tr class="${newFac?'new-faculty':''}">
+        <td class="num-cell">${newFac ? (r.sno ?? '') : ''}</td>
+        <td class="name-cell">${newFac ? r.name : ''}${newFac && r.category ? `<div style="font-family:'IBM Plex Mono',monospace;font-weight:400;font-size:10.5px;color:var(--ink-soft);margin-top:2px;">${r.category}</div>`:''}</td>
+        <td class="dim">${newFac ? (r.category||'—') : ''}</td>
+        <td>${r.code ? `<span class="code-chip">${r.code}</span>` : '—'}</td>
+        <td>${r.subject || '—'}</td>
+        <td>${r.program || '—'}</td>
+        <td>${r.section || '—'}</td>
+        <td>${(r.level||'')+' '+(r.sem?('· '+r.sem):'')}</td>
+        <td class="num">${r.T===''? '—': r.T}</td>
+        <td class="num">${r.total===''? '' : `<b>${r.total}</b>`}</td>
+        <td class="dim">${r.resp || ''}</td>
+      </tr>`;
+    }).join('');
+  }
+
+  dataTable.querySelectorAll('th').forEach(th=>{
+    th.addEventListener('click', ()=>{
+      const key = th.dataset.key;
+      if(colSort.key===key) colSort.dir *= -1;
+      else colSort = { key, dir:1 };
+      render();
+    });
+  });
+
+  function meterHTML(f){
+    const min = MIN_LOAD[f.category];
+    const load = f.totalload || 0;
+    if(!min){
+      const pct = Math.min(100, load/25*100);
+      return `<div class="meter-top"><span>Weekly load</span><b>${load}</b></div>
+        <div class="meter"><i class="fill" style="width:${pct}%"></i></div>`;
+    }
+    const scaleMax = Math.max(min*1.4, load*1.05, 10);
+    const pct = Math.min(100, load/scaleMax*100);
+    const threshPct = Math.min(100, min/scaleMax*100);
+    const low = load < min;
+    return `<div class="meter-top"><span>Weekly load</span><b>${load}</b><span>min ${min}</span></div>
+      <div class="meter">
+        <i class="fill ${low?'low':''}" style="width:${pct}%"></i>
+        <i class="thresh" style="left:${threshPct}%"></i>
+      </div>`;
+  }
+
+  function subjRows(f){
+    return f.subjects.map(s=>`
+      <tr>
+        <td><span class="code-chip">${s.code||'—'}</span></td>
+        <td>${s.subject||'—'}</td>
+        <td>${s.program||'—'}${s.section?(' · Sec '+s.section):''}</td>
+        <td>${s.level||''} ${s.sem?('· Sem '+s.sem):''}</td>
+        <td class="num-cell">${s.T ?? '—'}</td>
+        <td class="num-cell">${s.total ?? '—'}</td>
+      </tr>`).join('');
+  }
+
+  function cardHTML(f, idx){
+    const respTags = (f.resp||[]).map(r=>`<span class="resp-tag">${r}</span>`).join('');
+    return `
+    <div class="fac-card" data-idx="${idx}">
+      <div class="fac-head" role="button" tabindex="0" aria-expanded="false">
+        <div class="sno-badge">${f.sno ?? idx+1}</div>
+        <div class="fac-name-wrap">
+          <div class="fac-name">${f.name || 'Unnamed'} ${f.category?`<span class="cat-badge">${f.category}</span>`:''}</div>
+          ${f.resp && f.resp.length ? `<div class="fac-resp">${f.resp.join(' · ')}</div>` : ''}
+        </div>
+        <div class="fac-meter-wrap">${meterHTML(f)}</div>
+        <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+      </div>
+      <div class="fac-body">
+        <div class="fac-body-inner">
+          <table class="subj-table">
+            <thead><tr>
+              <th>Code</th><th>Subject</th><th>Program / Section</th><th>Level / Sem</th><th>Theory</th><th>Total load</th>
+            </tr></thead>
+            <tbody>${subjRows(f)}</tbody>
+          </table>
+          <div class="resp-tags">${respTags}</div>
+        </div>
+      </div>
+    </div>`;
+  }
+
+  function matches(f, q, cat, prog){
+    if(cat && f.category !== cat) return false;
+    if(prog && !f.subjects.some(s=>s.program===prog)) return false;
+    if(q){
+      const hay = [f.name, f.category, ...f.subjects.flatMap(s=>[s.code,s.subject,s.program])].join(' ').toLowerCase();
+      if(!hay.includes(q)) return false;
+    }
+    return true;
+  }
+
+  function render(){
+    const q = searchInput.value.trim().toLowerCase();
+    const cat = catSel.value;
+    const prog = progSel.value;
+    const sortBy = sortSel.value;
+
+    let list = faculty.map((f,i)=>({f,i})).filter(({f})=>matches(f,q,cat,prog));
+
+    if(sortBy==='name') list.sort((a,b)=>(a.f.name||'').localeCompare(b.f.name||''));
+    else if(sortBy==='load-desc') list.sort((a,b)=>(b.f.totalload||0)-(a.f.totalload||0));
+    else if(sortBy==='load-asc') list.sort((a,b)=>(a.f.totalload||0)-(b.f.totalload||0));
+    else list.sort((a,b)=>(a.f.sno||0)-(b.f.sno||0));
+
+    countTag.textContent = `${list.length} of ${faculty.length} faculty`;
+
+    if(currentView==='table'){
+      renderTable(list);
+      return;
+    }
+
+    if(list.length===0){
+      registerEl.innerHTML = `<div class="empty-state">No faculty match this search.</div>`;
+      return;
+    }
+
+    registerEl.innerHTML = list.map(({f,i})=>cardHTML(f,i)).join('');
+
+    registerEl.querySelectorAll('.fac-head').forEach(head=>{
+      const toggle = ()=>{
+        const card = head.closest('.fac-card');
+        const body = card.querySelector('.fac-body');
+        const isOpen = card.classList.contains('open');
+        if(isOpen){
+          body.style.maxHeight = null;
+          card.classList.remove('open');
+          head.setAttribute('aria-expanded','false');
+        } else {
+          card.classList.add('open');
+          head.setAttribute('aria-expanded','true');
+          body.style.maxHeight = body.scrollHeight + 'px';
+        }
+      };
+      head.addEventListener('click', toggle);
+      head.addEventListener('keydown', e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); toggle(); } });
+    });
+  }
+
+  [searchInput, catSel, progSel, sortSel].forEach(el=>{
+    el.addEventListener('input', render);
+    el.addEventListener('change', render);
+  });
+
+  registerEl.style.display = 'none';
+  render();
+})();
+
+</script>
+</body>
+</html>
